@@ -1,0 +1,11 @@
+# Golfing with ShinyLisp
+
+This page is for those who are familiar with basic Lisp syntax and would like to learn what this language is all about. If you've never seen Lisp code before, I suggest you start with [[Intro to Lisp]] and come back here after that.
+
+The basic need-to-know form in ShinyLisp is `=`, which is used for assignment.
+
+    (= a 3)
+
+For those who have seen Lisp, you might understandably pose the question: With all of those parentheses, how can Lisp possibly act as a golfing language? The answer is quite simple: We find creative ways to tell the code where our parentheses are. Let's take an ungolfed Lisp expression.
+
+TODO
