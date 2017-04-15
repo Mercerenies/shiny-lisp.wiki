@@ -48,4 +48,4 @@ The `quote` operator is not a function; it's a special form that the language re
 
     (print '(1 2 3 4))
 
-Quoting expressions is very important, as it allows code blocks to be treated as data in a very straightforward way.
+The ability to quote expressions is very important, as it allows code blocks to be treated as data in a very straightforward way.
