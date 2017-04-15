@@ -6,6 +6,6 @@ ShinyLisp is a Lisp dialect specifically designed for [code golf](https://en.wik
 
 ## Pages
 
-* Intro to Lisp (coming soon)
+* [[Intro to Lisp|Intro to Lisp]]
 * Golfing with ShinyLisp (coming soon)
 * Function Reference (coming soon)
