@@ -31,3 +31,21 @@ This is the basic "Hello world" program. When the interpreter sees this line of 
 Here, we have a nontrivial call. This will still call `print`, but now when `(m 100 10)` is evaluated, it will recursively perform the same rules. So a function with the name `m` will be called with `100` and `10` as arguments. In ShinyLisp, `m`, short for "minus", is the subtraction function (in most Lisps, subtraction is done with `-`, but for reasons that will become more clear later, this was undesirable for golfing in ShinyLisp). So `(m 100 10)` will result in `100 - 10` which is `90`, and `90` will be printed to the screen.
 
 If you're running these in the interactive interpreter, you may notice a stray `()` being printed after each line. This is just the result of the `print` call. By convention, functions like `print` that don't have any meaningful value to return will return nil. The interactive environment is just showing you the return type of your expression.
+
+Now, what if we want to print a list? Let's try it.
+
+    (print (1 2 3 4))
+
+This will, rather oddly, print out `1` and then stop. This makes some sense, however. When the argument is examined, it tries to evaluate `(1 2 3 4)`. The expression is a list, so we're going to call the function `1` with three arguments. But `1` isn't a function; it's a value. So the function call `(1 2 3 4)` simply returns the value `1`, which is then printed. Fortunately, there's a built-in function to create lists.
+
+    (print (list 1 2 3 4))
+
+`list` is a function which, appropriately enough, compiles all of its arguments into a list. This comes in handy if we want to build a list from complicated expressions. However, there's an easier way if we're building a list of literal values like we are here.
+
+    (print (quote (1 2 3 4)))
+
+The `quote` operator is not a function; it's a special form that the language recognizes. When it is evaluated, it takes its only argument and returns it *unevaluated*. The `quote` form is a way of taking an expression and "freezing" it as a value. In fact, it's so commonly used in Lisp code that it has an abbreviation. The following code is equivalent to the above.
+
+    (print '(1 2 3 4))
+
+Quoting expressions is very important, as it allows code blocks to be treated as data in a very straightforward way.
