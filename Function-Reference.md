@@ -26,9 +26,9 @@
 
 ### sequence / sq
 
-### take / tk
+### take / tk / car
 
-### drop / dp
+### drop / dp / cdr
 
 ### apply / ap
 
