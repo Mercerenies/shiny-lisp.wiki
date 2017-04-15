@@ -9,4 +9,5 @@ ShinyLisp is a Lisp dialect specifically designed for [code golf](https://en.wik
 * [[Intro to Lisp]]
 * [[Golfing with ShinyLisp]]
 * [[Case Folding]]
+* [[Type Coercion]]
 * Function Reference (coming soon)
