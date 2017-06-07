@@ -1,16 +1,58 @@
 # Function Reference
 
-## Miscellaneous
+All of the possible methods of calling a function are listed here. If a method is not listed, it should be considered undefined behavior. For instance, passing no arguments to the `=` operator is undefined behavior.
+
+For all functions *except* those under the "Special Operators" section, it is assumed that the standard applicative evaluation order of arguments is applied. That is, after the function itself is evaluated, each argument is evaluated in order, first to last, before being passed in to the function.
+
+## Special Operators
+
+**Important**: Special operators are NOT functions. They do not follow the normal evaluation rules. If a special operator is ever treated as a value, the consequences are undefined.
 
 ### =
 
+    (= y)
+
+The value `y` is evaluated and assigned to the variable `%`.
+
+    (= x y)
+
+The value `y` is evaluated and assigned to the variable indicated by `x`, which is not evaluated. If `x` is not an atom, `y` is evaluated and discarded.
+
+    (= xa xb xc ... y)
+
+The value `y` is evaluated once and assigned to all of the variables given. Any non-atom variables are ignored.
+
 ### quote / q
 
-### progn / pgn
+    (quote expr)
+
+The expression is returned, unevaluated. The `quote` operator has two forms of syntax sugar attributed to it. Like in most Lisps, a single quote preceding an expression like `'expr` is equivalent to `(quote expr)`. Additionally, in ShinyLisp, square brackets will quote the operand, so `[foo bar baz]` is equivalent to `(quote (foo bar baz))`.
+
+## List Operations
 
 ### list / l
 
-### print / pu
+    (list exprs ...)
+
+All of the expressions given are put into a list, which is returned.
+
+## Control Flow
+
+### progn / pgn
+
+    (progn exprs ...)
+
+The value of the last expression is returned. If `progn` is called with no arguments, it returns `()`. This function is useful for concisely sequencing multiple expressions together. Note that curly braces act as syntax sugar for `progn`, so `{foo bar baz}` is equivalent to `(progn foo bar baz)`.
+
+## Input / Output
+
+### puts / pu
+
+    (puts exprs ...)
+
+Outputs each expression to stdout on a separate line. This function always returns `()`.
+
+## Miscellaneous
 
 ### p
 
