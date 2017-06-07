@@ -205,3 +205,11 @@ Outputs each expression to stdout on a separate line. This function always retur
 ### t
 
 ### n
+
+### uc
+
+### ucx
+
+### lc
+
+### lcx
