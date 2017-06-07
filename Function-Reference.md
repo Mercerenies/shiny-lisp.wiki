@@ -118,6 +118,34 @@ After coercing `n` to a number, returns the list `xs` with the first `n` element
 
 Calling `drop` with three or more arguments is equivalent to calling it with each index separately. That is, `(drop n m k xs)` is equivalent to `(list (drop n xs) (drop m xs) (drop k xs)` with the caveat that the arguments are evaluated in standard applicative order and `xs` is only evaluated once total.
 
+### map / a
+
+    (map)
+
+Returns the uppercase alphabet, as a string.
+
+    (map xs)
+
+Coerces the argument to a list and reverses it.
+
+    (map f xs ...)
+
+Zips the list arguments together, coercing as necessary, and then applies `f` to each argument list in the resulting zipped list. When any one of the arguments terminates, the zipped list terminates. A list of the results is returned.
+
+### filter / e
+
+    (filter)
+
+Returns the lowercase alphabet, as a string.
+
+    (filter xs)
+
+Returns the argument, coerced to a list, with all falsy elements removed.
+
+    (filter f xs)
+
+Coerces the `xs` argument to a list and removes all elements of the list for which `f` returns falsy when called.
+
 ### sequence / sq
 
     (sequence)
@@ -146,6 +174,20 @@ The following are the valid values for `n`. The value `n` is always coerced to a
 
 The value of the last expression is returned. If `progn` is called with no arguments, it returns `()`. This function is useful for concisely sequencing multiple expressions together. Note that curly braces act as syntax sugar for `progn`, so `{foo bar baz}` is equivalent to `(progn foo bar baz)`.
 
+### apply / ap
+
+    (apply)
+
+Returns `2,147,483,647`, the largest value that can fit into a 32-bit unsigned integer.
+
+    (apply f)
+
+Applies the function `f` to itself. That is, `(apply f)` is equivalent to `(f f)` except that `f` is only evaluated once.
+
+    (apply f x y ... z xs)
+
+Every argument from the second to the penultimate argument is collected into a list and prepended onto the final argument, which must be a proper list. Then `f` is called with the argument list that was created from the arguments.
+
 ## Comparisons
 
 ### ==
@@ -173,12 +215,6 @@ All other values, such as built-in functions and special operators, currently co
 Outputs each expression to stdout on a separate line. This function always returns `()`.
 
 ## Miscellaneous
-
-### apply / ap
-
-### map / a
-
-### filter / e
 
 ### less-than / c,
 
