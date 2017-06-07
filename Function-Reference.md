@@ -74,13 +74,69 @@ Currently, passing zero or one argument to `/` is undefined behavior, as the lan
 
 All of the arguments are coerced to numbers. Then each of `ys` is divided in turn by `x`, yielding the final value. If any of the divisors is equal to zero, the dividend `x` is returned. Currently, division truncates toward negative infinity, but floating point numbers may be supported in the future.
 
-## List Operations
+## Lists and Sequences
 
 ### list / l
 
     (list exprs ...)
 
 All of the expressions given are put into a list, which is returned.
+
+### take / tk / car
+
+    (take)
+
+Returns `10,000`
+
+    (take xs)
+
+If `xs` is a cons cell, its car is returned. Otherwise, `xs` itself is returned. On a proper list, this has the effect of returning the first element.
+
+    (take n xs)
+
+Returns the first `n` elements of the list `xs`. The value `n` is coerced to a number. If `xs` is not a list then `xs` is returned. If `xs` is not long enough to support the operation, the entire list is once again returned.
+
+    (take n m ... xs)
+
+Returns a list of results, containing the first `n` elements of the list, followed by the next `m`, and so on. Like with the other forms of `take`, if repeated application ever yields a non-cons value, including `()`, the value itself is returned.
+
+### drop / dp / cdr
+
+    (drop)
+
+Returns the value `2,048`
+
+    (drop xs)
+
+Returns the cdr of `xs` if `xs` is a cons cell, or returns `xs` itself otherwise. On a proper list, this has the effect of dropping the first element.
+
+    (drop n xs)
+
+After coercing `n` to a number, returns the list `xs` with the first `n` elements dropped. If `xs` is not a cons cell, then `xs` itself is returned. If `xs` is too short, then the final cdr of `xs` is returned.
+
+    (drop n m ... xs)
+
+Calling `drop` with three or more arguments is equivalent to calling it with each index separately. That is, `(drop n m k xs)` is equivalent to `(list (drop n xs) (drop m xs) (drop k xs)` with the caveat that the arguments are evaluated in standard applicative order and `xs` is only evaluated once total.
+
+### sequence / sq
+
+    (sequence)
+
+If no arguments are passed to `sequence`, it returns `(sequence 0)`.
+
+    (sequence n)
+
+Returns a function representing a sequence. The returned function shall take one argument, an 0-based index K, and return the Kth element in the sequence. If N is not passed, it defaults to zero. Any further arguments to the returned function are evaluated but ignored. See below for a list of sequences available.
+
+    (sequence n y ys ...)
+
+If any additional arguments are passed to `sequence`, they are evaluated but ignored. However, the behavior changes if at least two arguments are passed. A sequence function is still returned. However, in this case, when the returned function is called with index K, the first K elements of the sequence are returned in a list. If K is not supplied, it defaults to one. Any further arguments are evaluated but ignored. See below for a list of sequences available.
+
+The following are the valid values for `n`. The value `n` is always coerced to a number. If a negative number is passed, a function representing the sequence of `()` infinitely repeated is returned. If an invalid positive number is passed, the behavior is undefined.
+* 0 - The Fibonacci sequence `0 1 1 2 3 5 8 13 ...`
+* 1 - The `2^n` sequence `1 2 4 8 16 32 64 128 ...`
+* 2 - The identity sequence `0 1 2 3 4 5 6 7 ...`
+* 3 - The prime numbers `2 3 5 7 11 13 17 19 ...`
 
 ## Control Flow
 
@@ -100,7 +156,7 @@ Returns the constant `100`.
 
     (== x)
 
-Returns the constant `1000`. Note that the argument is still evaluated.
+Returns the constant `1,000`. Note that the argument is still evaluated.
 
     (== x ys ...)
 
@@ -117,12 +173,6 @@ All other values, such as built-in functions and special operators, currently co
 Outputs each expression to stdout on a separate line. This function always returns `()`.
 
 ## Miscellaneous
-
-### sequence / sq
-
-### take / tk / car
-
-### drop / dp / cdr
 
 ### apply / ap
 
