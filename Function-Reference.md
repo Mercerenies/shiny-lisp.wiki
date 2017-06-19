@@ -74,6 +74,56 @@ Currently, passing zero or one argument to `/` is undefined behavior, as the lan
 
 All of the arguments are coerced to numbers. Then each of `ys` is divided in turn by `x`, yielding the final value. If any of the divisors is equal to zero, the dividend `x` is returned. Currently, division truncates toward negative infinity, but floating point numbers may be supported in the future.
 
+## Boolean Operators
+
+### bitand / b&
+
+    (bitand)
+
+Returns `-1`, whose two's complement representation is the identity value of `bitand`.
+
+    (bitand x ...)
+
+Returns the bitwise conjunction of all of the arguments, coerced to numbers.
+
+### bitor / b;
+
+    (bitor)
+
+Returns `0`, whose two's complement representation is the identity value of `bitor`.
+
+    (bitor x ...)
+
+Returns the bitwise disjunction of all of the arguments, coerced to numbers.
+
+### bitxor / b%
+
+    (bitxor)
+
+Returns `256`.
+
+    (bitxor x)
+
+Coerces `x` to a number and returns its complement. That is, returns `x` with all bits flipped.
+
+    (bitxor x ...)
+
+Performs bitwise exclusive-or to join the values, all coerced to numbers, together.
+
+### boolnorm / bn
+
+    (boolnorm)
+
+Returns `999`.
+
+    (boolnorm x)
+
+Normalizes the value, returning `0` if `x` is falsy and `1` if `x` is truthy.
+
+    (boolnorm x ...)
+
+Boolean normalizes each value, returning a list of zeros and ones.
+
 ## Lists and Sequences
 
 ### list / l
@@ -146,6 +196,38 @@ Returns the argument, coerced to a list, with all falsy elements removed.
 
 Coerces the `xs` argument to a list and removes all elements of the list for which `f` returns falsy when called.
 
+### range / rg
+
+    (range)
+
+Returns the constant `1337`.
+
+    (range n)
+
+Coerces `n` to a number and returns a list of integers from `1` to `n`, inclusive.
+
+    (range n m)
+
+Coerces both arguments to numbers and returns a list of integers from `n` to `m`, inclusive. If `n > m` then the list will be decreasing; if `n < m`, then the list will be increasing; and if `n = m`, then the list will contain only one element.
+
+    (range n ...)
+
+Coerces all arguments to numbers and returns a list of integers starting with the first argument, counting to the next, then the next, and so on until the final argument. For example, `(range 4 6 3 1)` returns the list `(4 5 6 5 4 3 2 1)`.
+
+### cons / c
+
+    (cons)
+
+Returns the value `(() . ())`. That is, a cons cell with `()` as both the car and the cdr.
+
+    (cons x)
+
+Returns the value `(x . x)`, except that `x` is evaluated only once.
+
+    (cons x ...)
+
+Returns a dotted list containing all of the arguments with the cdr of the final cons cell being the last argument. So `(cons 1 2 3)` returns `(1 2 . 3)`
+
 ### sequence / sq
 
     (sequence)
@@ -174,6 +256,14 @@ The following are the valid values for `n`. The value `n` is always coerced to a
 
 The value of the last expression is returned. If `progn` is called with no arguments, it returns `()`. This function is useful for concisely sequencing multiple expressions together. Note that curly braces act as syntax sugar for `progn`, so `{foo bar baz}` is equivalent to `(progn foo bar baz)`.
 
+### quit
+
+    (quit)
+
+Aborts the program immediately. This is mainly intended to be used as a convenient method of exiting the REPL. If run from within a script, this will abort the program and bypass the normal printing of the `%` variable that would occur.
+
+## Higher Order Functions
+
 ### apply / ap
 
     (apply)
@@ -187,6 +277,48 @@ Applies the function `f` to itself. That is, `(apply f)` is equivalent to `(f f)
     (apply f x y ... z xs)
 
 Every argument from the second to the penultimate argument is collected into a list and prepended onto the final argument, which must be a proper list. Then `f` is called with the argument list that was created from the arguments.
+
+### hook / hk
+
+    (hook)
+
+Returns a function which reverses its argument list. So `((hook) x y z)` returns the list `(z y x)`.
+
+    (hook f)
+
+Returns a function which reverses the argument list and applies `f` to it. So `((hook f) x y z)` returns the value of `(f z y x)`. The expression `(hook)` with zero arguments is equivalent to `(hook list)`, assuming `list` has not been redefined.
+
+    (hook f g)
+
+Returns a function which applies `g` to each argument, then applies `f` to the whole thing. So `((hook f g) x y z)` returns the value of `(f (g x) (g y) (g z)` with the caveat that `g` is evaluated only once.
+
+    (hook f g ...)
+
+Returns a function which zips the `g` arguments with the argument list provided and then applies `f` to the result. So `((hook f g h k) x y z t)` returns `(f (g x) (h y) (z k))`. The longer of the function list and the argument list is truncated, but all arguments are still evaluated exactly once.
+
+### id / d
+
+    (id)
+
+Returns `()`.
+
+    (id x)
+
+Returns `x`.
+
+    (id x ...)
+
+Returns the first argument.
+
+### compose / ,
+
+    (compose)
+
+Returns the identity function.
+
+    (compose f ...)
+
+Composes the functions and returns the resulting composition. The final argument is given the exact argument list provided to the composed function. Each other function is given a single argument: the result of the prior function call. So `((compose f g h) x y)` returns the value of `(f (g (h x y)))`.
 
 ## Comparisons
 
@@ -263,26 +395,6 @@ Transitively applies the comparison operator to check if each provided value is 
 Outputs each expression to stdout on a separate line. This function always returns `()`.
 
 ## Miscellaneous
-
-### range / rg
-
-### quit
-
-### cons / c
-
-### bitand / b&
-
-### bitor / b;
-
-### bitxor / b%
-
-### boolnorm / bn
-
-### hook / hk
-
-### id / d
-
-### compose / ,
 
 ### sort / st
 
