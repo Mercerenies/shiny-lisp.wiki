@@ -206,6 +206,54 @@ Returns `1` if the values are all equal and `0` otherwise. Values are equal if a
 
 All other values, such as built-in functions and special operators, currently compare unequal to everything, even to themselves. This behavior may change. It is not recommended to pass built-in operators to `==`.
 
+### less-than / c,
+
+    (less-than x ...)
+
+Transitively applies the comparison operator to check if each provided value is less than its successor in the argument list. All arguments are coerced to numbers. Mnemonic: `c` for "comparison" and `,` is the lowercase form of `<`.
+
+### less-eq / =,
+
+    (less-eq x ...)
+
+Transitively applies the comparison operator to check if each provided value is less than or equal to its successor in the argument list. All arguments are coerced to numbers. Mnemonic: `=` for "equality comparison" and `,` is the lowercase form of `<`.
+
+### greater-than / c;
+
+    (greater-than x ...)
+
+Transitively applies the comparison operator to check if each provided value is greater than its successor in the argument list. All arguments are coerced to numbers. Mnemonic: `c` for "comparison" and `;` is the lowercase form of `>`.
+
+### greater-eq / =;
+
+    (greater-eq x ...)
+
+Transitively applies the comparison operator to check if each provided value is greater than or equal to its successor in the argument list. All arguments are coerced to numbers. Mnemonic: `=` for "equality comparison" and `;` is the lowercase form of `>`.
+
+### str-less-than / ,c
+
+    (str-less-than x ...)
+
+Transitively applies the comparison operator to check if each provided value is less than its successor in the argument list. All arguments are coerced to strings. Mnemonic: `c` for "comparison" and `,` is the lowercase form of `<`.
+
+### str-less-eq / ,=
+
+    (str-less-eq x ...)
+
+Transitively applies the comparison operator to check if each provided value is less than or equal to its successor in the argument list. All arguments are coerced to strings. Mnemonic: `=` for "equality comparison" and `,` is the lowercase form of `<`.
+
+### str-greater-than / ;c
+
+    (str-greater-than x ...)
+
+Transitively applies the comparison operator to check if each provided value is greater than its successor in the argument list. All arguments are coerced to strings. Mnemonic: `c` for "comparison" and `;` is the lowercase form of `>`.
+
+### str-greater-eq / ;=
+
+    (str-greater-eq x ...)
+
+Transitively applies the comparison operator to check if each provided value is greater than or equal to its successor in the argument list. All arguments are coerced to strings. Mnemonic: `=` for "equality comparison" and `;` is the lowercase form of `>`.
+
 ## Input / Output
 
 ### puts / pu
@@ -215,22 +263,6 @@ All other values, such as built-in functions and special operators, currently co
 Outputs each expression to stdout on a separate line. This function always returns `()`.
 
 ## Miscellaneous
-
-### less-than / c,
-
-### less-eq / =,
-
-### greater-than / c;
-
-### greater-eq / =;
-
-### str-less-than / ,c
-
-### str-less-eq / ,=
-
-### str-greater-than / ;c
-
-### str-greater-eq / ;=
 
 ### range / rg
 
