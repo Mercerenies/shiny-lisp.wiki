@@ -36,6 +36,40 @@ The expression is returned, unevaluated. The `quote` operator has two forms of s
 
 Programmers from other languages should think of `cond` as an if-else-if statement. For example, the expression `(cond c1 e1 c2 e2 default)` is equivalent to `if c1 then e1 elsif c2 then e2 else default end` in Ruby.
 
+### -
+
+    (- forms ...)
+
+For each line of input to STDIN, the variable `%` will be bound to the line, then `forms` will be executed in order, then `%` will be printed to the screen. If `%` did not exist before this block was entered, it will be unbound when the block is exited. The `-` block is designed to behave similarly to Perl's `while (<>) {}` block. The final value of the final iteration is returned.
+
+## Global Values
+
+**Important**: These are values, not functions. Thus, it is not necessary to wrap them in parentheses.
+
+### o
+
+    o
+
+The value `1`.
+
+### w
+
+    w
+
+The value `2`.
+
+### t
+
+    t
+
+The value `10`.
+
+### n
+
+    n
+
+The value `()`. In numerical context, `()` coerces to `0`, so this can also be a useful way to get the numerical value `0`.
+
 ## Arithmetic
 
 ### p
@@ -166,6 +200,72 @@ Returns `x` to the power of `abs(y)`.
 
 Performs exponentiation right-associatively.
 
+### mo
+
+    (mo)
+
+Returns `%` minus one.
+
+    (mo x)
+
+Returns `x` minus one.
+
+    (mo x ... y)
+
+Returns `x` minus each subsequent argument minus one, so that `(mo x y z)` is equivalent to `(m x y z 1)`.
+
+### po
+
+    (po)
+
+Returns `%` plus one.
+
+    (po x)
+
+Returns `x` plus one.
+
+    (po x ... y)
+
+Returns `x` plus each subsequent argument plus one, so that `(po x y z)` is equivalent to `(p x y z 1)`.
+
+### mt
+
+    (mt)
+
+Returns `%` minus two.
+
+    (mt x)
+
+Returns `x` minus two.
+
+    (mt x ... y)
+
+Returns `x` minus each subsequent argument minus two, so that `(mt x y z)` is equivalent to `(m x y z 2)`.
+
+### pt
+
+    (pt)
+
+Returns `%` plus two.
+
+    (pt x)
+
+Returns `x` plus two.
+
+    (pt x ... y)
+
+Returns `x` plus each subsequent argument plus two, so that `(pt x y z)` is equivalent to `(p x y z 2)`.
+
+### sum-digits / sd
+
+    (sum-digits x)
+
+Coerces `x` to a number and sums the digits of `x`.
+
+    (sum-digits x ... y)
+
+Coerces each argument to a number, sums all of the digits, and returns the total sum.
+
 ## Boolean Operators
 
 ### bitand / b&
@@ -227,6 +327,140 @@ Returns the empty string `""`. The abbreviation for this function is `s`, and in
     (strings x ...)
 
 Coerces each argument to a string and concatenates them.
+
+### split / sp
+
+    (split)
+
+Returns the string `"0123456789"`.
+
+    (split x)
+
+Splits the string `x` into a list, delimited by spaces.
+
+    (split x d)
+
+Splits the string `x` into a list, delimited by the string `d`. If `d` coerces to the empty string, then splits `x` into individual characters.
+
+    (split x ... z d)
+
+Splits each string into lists using the given delimiter and then flattens the resulting list.
+
+### inter / ps
+
+    (inter)
+
+Returns `")!@#$%^&*("`
+
+    (inter xs)
+
+Intercalates the list into a single string, delimited by spaces.
+
+    (inter xs d)
+
+Intercalates the list into a single string, separating elements with `d`.
+
+    (inter xs ... ys d)
+
+Flattens the argument list and then intercalates, using the delimiter `d`.
+
+### read / rd
+
+    (read)
+
+Returns `()`.
+
+    (read x)
+
+Reads `x` as a ShinyLisp expression. Returns the expression if successful, and throws an error on failure. The expression is not evaluated.
+
+    (read x ... y)
+
+Reads each expression and returns a list of the resulting expressions.
+
+### each-char / ec
+
+    (each-char s)
+
+Performs ROT-13 on the string provided.
+
+    (each-char s x)
+
+If `x` is a number, performs ROT-`x` on the string. Otherwise, coerces `x` to a function and executes it on each ASCII value in `s`, producing a new string from the results.
+
+    (each-char s f ... g)
+
+Coerces all except the first argument into functions and applies the functions, cyclically, to `s`. So if two functions are supplied then the first will be applied to every other character, starting with the first, and the second will be applied to every other character, starting with the second.
+
+### string-replace / sr
+
+    (string-replace s)
+
+Removes all characters which are not alphanumeric or underscore from the string `s`.
+
+    (string-replace s x)
+
+Removes all instances of the string `x` from the string `s`.
+
+    (string-replace s x y)
+
+Replaces all occurrences of the string `x` with the string `y` in `s`. Alternatively, `y` can be a 0-ary function which will be called for each occurrence of `x` to get the replacement text.
+
+### uc
+
+    (uc)
+
+Converts `%` to uppercase, using standard casing rules, *not* ShinyLisp casing rules.
+
+    (uc x)
+
+Converts `x` to uppercase, using standard casing rules, *not* ShinyLisp casing rules.
+
+    (uc x ...)
+
+Converts each argument to uppercase, using standard casing rules, *not* ShinyLisp casing rules.
+
+### ucx
+
+    (ucx)
+
+Converts `%` to uppercase, using ShinyLisp casing rules.
+
+    (ucx x)
+
+Converts `x` to uppercase, using ShinyLisp casing rules.
+
+    (ucx x ...)
+
+Converts each argument to uppercase, using ShinyLisp casing rules.
+
+### lc
+
+    (lc)
+
+Converts `%` to lowercase, using standard casing rules, *not* ShinyLisp casing rules.
+
+    (lc x)
+
+Converts `x` to lowercase, using standard casing rules, *not* ShinyLisp casing rules.
+
+    (lc x ...)
+
+Converts each argument to lowercase, using standard casing rules, *not* ShinyLisp casing rules.
+
+### lcx
+
+    (lcx)
+
+Converts `%` to lowercase, using ShinyLisp casing rules.
+
+    (lcx x)
+
+Converts `x` to lowercase, using ShinyLisp casing rules.
+
+    (lcx x ...)
+
+Converts each argument to lowercase, using ShinyLisp casing rules.
 
 ## Lists and Sequences
 
@@ -386,6 +620,48 @@ Performs the binary operation `f` on elements of the list to produce a result, a
 
 All of the middle arguments are combined together and prepended to the final argument `xs`. The resulting list is folded over, associating to the right, using the rules of the two-argument form of `foldr`.
 
+### insert / it
+
+    (insert xs)
+
+Returns a list identical to `xs` but with `()` inserted at the end.
+
+    (insert x xs)
+
+Returns a list identical to `xs` but with `x` inserted at the end.
+
+    (insert n x xs)
+
+Returns a list identical to `xs` but with `x` inserted at the `n`th position. If `n` is negative, inserts at the beginning. If `n` is greater than the length, inserts at the end.
+
+    (insert n x m ... z xs)
+
+Calling `insert` with more than three argument recursively invokes `(insert n x (insert m ... z xs))`.
+
+### remove / rm
+
+    (remove xs)
+
+Returns `xs` but with the last element removed. If there is no last element, `xs` is returned.
+
+    (remove n ... m k xs)
+
+Removes the `k`th, then the `m`th, then ... the `n`th element of `xs`, returning the result of removal.
+
+### nth / nh
+
+    (nth xs)
+
+Returns the last element of `xs`.
+
+    (nth n xs)
+
+Returns the `n`th element of `xs`, where the value `n` is considered modulo the length of `xs`.
+
+    (nth n ... m xs)
+
+Returns a list of elements from specific positions in the list. All indices are considered modulo the length of `xs`.
+
 ### sequence / sq
 
     (sequence)
@@ -406,6 +682,20 @@ The following are the valid values for `n`. The value `n` is always coerced to a
 * 2 - The identity sequence `0 1 2 3 4 5 6 7 ...`
 * 3 - The prime numbers `2 3 5 7 11 13 17 19 ...`
 
+### seq-while / sw
+
+    (seq-while seq)
+
+Given a sequence `seq`, returns the first `100` elements.
+
+    (seq-while seq p)
+
+Given a sequence `seq`, returns the longest prefix of `seq` for which the predicate `p` returns true. The return value will be a list.
+
+    (seq-while seq f ... g)
+
+Returns the longest prefix for which all of the predicates return true.
+
 ## Control Flow
 
 ### progn / pgn
@@ -419,6 +709,16 @@ The value of the last expression is returned. If `progn` is called with no argum
     (quit)
 
 Aborts the program immediately. This is mainly intended to be used as a convenient method of exiting the REPL. If run from within a script, this will abort the program and bypass the normal printing of the `%` variable that would occur.
+
+### eval / el
+
+    (eval x)
+
+Evaluates the given ShinyLisp expression, often the output of the `read` function. Returns the result of evaluation.
+
+    (eval x ... y)
+
+Evaluates the arguments in order, returning the final result.
 
 ## Higher Order Functions
 
@@ -492,6 +792,20 @@ Returns a function which duplicates each of its arguments and applies the result
 
 Duplicates the arguments and applies the function `f` to all of them. So `(join f x y z)` results in the value of `(f x x y y z z)` except that each argument is evaluated only once.
 
+### two-curry / tc
+
+    (two-curry)
+
+Returns `1,000`.
+
+    (two-curry f)
+
+Forces `f` to wait for two argument lists, concatenating them together. Thus, `(((two-curry f) x y) z t)` evaluates to `(f x y z t)`.
+
+    (two-curry f x ... y)
+
+Awaits another argument list before calling `f`. Thus, `((two-curry f x y) z t)` evaluates to `(f x y z t)`.
+
 ## Comparisons
 
 ### ==
@@ -502,7 +816,7 @@ Returns the constant `100`.
 
     (== x)
 
-Returns the constant `1,000`. Note that the argument is still evaluated.
+Returns whether `x` is equal to `%`. If `%` does not exist, it is treated as being `()`.
 
     (== x ys ...)
 
@@ -570,60 +884,36 @@ Outputs the value of the variable `%`.
 
 Outputs each expression to stdout on a separate line. This function always returns `()`.
 
-## Miscellaneous
+### gets / ge
 
-### mo
+    (gets)
 
-### po
+Reads one line of input from STDIN and returns it.
 
-### mt
+    (gets n)
 
-### pt
+Coerces `n` to a number and reads `n` lines of input from STDIN, returning a list.
 
-### split / sp
+### print
 
-### inter / ps
+    (print)
 
-### insert / it
+Outputs the value of the variable `%`. The function `print` is designed to print a `read`-friendly string, while `puts` is designed to print user-friendly values. For instance, `print` will print quotes around strings, while `puts` will simply print the contents of the string.
 
-### remove / rm
+    (print exprs ...)
 
-### nth / nh
-
-### read / rd
-
-### eval / el
-
-### two-curry / tc
-
-### seq-while / sw
+Outputs each expression to stdout on a separate line. This function always returns `()`. The function `print` is designed to print a `read`-friendly string, while `puts` is designed to print user-friendly values. For instance, `print` will print quotes around strings, while `puts` will simply print the contents of the string.
 
 ### print-greek / pgk
 
-### each-char / ec
+    (print-greek n)
 
-### string-replace / sr
+Prints the `n`th letter of the Greek alphabet followed by a newline, where "Alpha" is the 0th letter. The value `n` is considered modulo `24`. The value returned is always `()`.
 
-### o
+    (print-greek n ... m)
 
-### w
+Performs `print-greek` for each argument separately, in order.
 
-### t
+## Miscellaneous
 
-### n
-
-### uc
-
-### ucx
-
-### lc
-
-### lcx
-
-### sum-digits / sd
-
-### gets / ge
-
-### -
-
-### print
+*(None)*
