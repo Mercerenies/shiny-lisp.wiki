@@ -390,6 +390,10 @@ Transitively applies the comparison operator to check if each provided value is 
 
 ### puts / pu
 
+    (puts)
+
+Outputs the value of the variable `%`.
+
     (puts exprs ...)
 
 Outputs each expression to stdout on a separate line. This function always returns `()`.
@@ -465,3 +469,11 @@ Outputs each expression to stdout on a separate line. This function always retur
 ### lc
 
 ### lcx
+
+### sum-digits / sd
+
+### gets / ge
+
+### -
+
+### print
