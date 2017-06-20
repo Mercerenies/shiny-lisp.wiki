@@ -70,9 +70,101 @@ The arguments are coerced together and their product is returned. If no argument
 
 Currently, passing zero or one argument to `/` is undefined behavior, as the language does not yet support floating point values. Eventually, passing a single argument to `/` will yield the reciprocal. Do not yet rely on this behavior.
 
-   (/ x ys ...)
+    (/ x ys ...)
 
 All of the arguments are coerced to numbers. Then each of `ys` is divided in turn by `x`, yielding the final value. If any of the divisors is equal to zero, the dividend `x` is returned. Currently, division truncates toward negative infinity, but floating point numbers may be supported in the future.
+
+### divides / //
+
+    (divides)
+
+Returns the constant `-100`
+
+    (divides x)
+
+Returns whether `x` is a power of `10`.
+
+    (divides x y)
+
+Returns whether `x` divides evenly into `y`. If `x` is zero, then the result is false.
+
+    (divides x y ...)
+
+Returns whether each argument divides evenly into the subsequent argument. If any divisor is zero, the result is false.
+
+### mod / md
+
+    (mod)
+
+Returns the value `500`.
+
+    (mod x)
+
+Returns the value of `x` modulo `10`. The result is always positive.
+
+    (mod x y)
+
+Returns the value of `x` modulo `y`. The sign of the result will always equal the sign of the divisor. If `y` is zero then the result is `x`.
+
+### even / ev
+
+    (even)
+
+Returns `64`.
+
+    (even x)
+
+Returns whether `x` is an even number.
+
+    (even x ...)
+
+Returns a list of Booleans indicating whether each argument is even.
+
+### odd / od
+
+    (even)
+
+Returns `32`.
+
+    (even x)
+
+Returns whether `x` is an odd number.
+
+    (even x ...)
+
+Returns a list of Booleans indicating whether each argument is odd.
+
+### prime / pm
+
+    (prime)
+
+Returns `128`.
+
+    (prime x)
+
+Returns true if and only if `x` is a prime number. This function uses the ring-theoretic definition of prime numbers, so a negative number is prime if and only if its absolute value is.
+
+    (prime x ...)
+
+Returns a list of Booleans indicating whether each argument is prime.
+
+### up
+
+    (up)
+
+Returns `9,999`.
+
+    (up x)
+
+Returns `x` squared.
+
+    (up x y)
+
+Returns `x` to the power of `abs(y)`.
+
+    (up x y ... z)
+
+Performs exponentiation right-associatively.
 
 ## Boolean Operators
 
@@ -123,6 +215,18 @@ Normalizes the value, returning `0` if `x` is falsy and `1` if `x` is truthy.
     (boolnorm x ...)
 
 Boolean normalizes each value, returning a list of zeros and ones.
+
+## String Operations
+
+### strings / s
+
+    (strings)
+
+Returns the empty string `""`. The abbreviation for this function is `s`, and in some cases a well-placed `S` is a shorter way to yield the empty string than the two-character `""`.
+
+    (strings x ...)
+
+Coerces each argument to a string and concatenates them.
 
 ## Lists and Sequences
 
@@ -228,6 +332,60 @@ Returns the value `(x . x)`, except that `x` is evaluated only once.
 
 Returns a dotted list containing all of the arguments with the cdr of the final cons cell being the last argument. So `(cons 1 2 3)` returns `(1 2 . 3)`
 
+### sort / st
+
+    (sort)
+
+Returns the list containing integers from 1 to 10, inclusive.
+
+    (sort xs)
+
+Sorts the list of elements, returning a new list.
+
+    (sort f xs)
+
+Treating `f` as a binary less-than-or-equal-to comparator, sorts the list of elements and returns the sorted list. The comparator provided should not have any observable side effects.
+
+    (sort f x ...)
+
+Collates the arguments into a list and sorts it using the given comparator. The comparator should not have any observable side effects.
+
+### foldl / fl
+
+    (foldl)
+
+Returns `1,000,000`.
+
+    (foldl xs)
+
+Returns the sum of elements in the list.
+
+    (foldl f xs)
+
+Performs the binary operation `f` on elements of the list to produce a result, associating to the left. If the list contains one element then `f` is not called and the element is returned. If the list is empty, then `f` is not called and `()` is returned.
+
+    (foldl f x ... y xs)
+
+All of the middle arguments are combined together and prepended to the final argument `xs`. The resulting list is folded over, associating to the left, using the rules of the two-argument form of `foldl`.
+
+### foldr / fr
+
+    (foldr)
+
+Returns `-1,000,000`.
+
+    (foldr xs)
+
+Returns the product of elements in the list.
+
+    (foldr f xs)
+
+Performs the binary operation `f` on elements of the list to produce a result, associating to the right. If the list contains one element then `f` is not called and the element is returned. If the list is empty, then `f` is not called and `()` is returned.
+
+    (foldr f x ... y xs)
+
+All of the middle arguments are combined together and prepended to the final argument `xs`. The resulting list is folded over, associating to the right, using the rules of the two-argument form of `foldr`.
+
 ### sequence / sq
 
     (sequence)
@@ -266,36 +424,6 @@ Aborts the program immediately. This is mainly intended to be used as a convenie
 
 ### apply / ap
 
-    (apply)
-
-Returns `2,147,483,647`, the largest value that can fit into a 32-bit unsigned integer.
-
-    (apply f)
-
-Applies the function `f` to itself. That is, `(apply f)` is equivalent to `(f f)` except that `f` is only evaluated once.
-
-    (apply f x y ... z xs)
-
-Every argument from the second to the penultimate argument is collected into a list and prepended onto the final argument, which must be a proper list. Then `f` is called with the argument list that was created from the arguments.
-
-### hook / hk
-
-    (hook)
-
-Returns a function which reverses its argument list. So `((hook) x y z)` returns the list `(z y x)`.
-
-    (hook f)
-
-Returns a function which reverses the argument list and applies `f` to it. So `((hook f) x y z)` returns the value of `(f z y x)`. The expression `(hook)` with zero arguments is equivalent to `(hook list)`, assuming `list` has not been redefined.
-
-    (hook f g)
-
-Returns a function which applies `g` to each argument, then applies `f` to the whole thing. So `((hook f g) x y z)` returns the value of `(f (g x) (g y) (g z)` with the caveat that `g` is evaluated only once.
-
-    (hook f g ...)
-
-Returns a function which zips the `g` arguments with the argument list provided and then applies `f` to the result. So `((hook f g h k) x y z t)` returns `(f (g x) (h y) (z k))`. The longer of the function list and the argument list is truncated, but all arguments are still evaluated exactly once.
-
 ### id / d
 
     (id)
@@ -319,6 +447,50 @@ Returns the identity function.
     (compose f ...)
 
 Composes the functions and returns the resulting composition. The final argument is given the exact argument list provided to the composed function. Each other function is given a single argument: the result of the prior function call. So `((compose f g h) x y)` returns the value of `(f (g (h x y)))`.
+
+    (apply)
+
+Returns `2,147,483,647`, the largest value that can fit into a 32-bit unsigned integer.
+
+    (apply f)
+
+Applies the function `f` to itself. That is, `(apply f)` is equivalent to `(f f)` except that `f` is only evaluated once.
+
+    (apply f x y ... z xs)
+
+Every argument from the second to the penultimate argument is collected into a list and prepended onto the final argument, which must be a proper list. Then `f` is called with the argument list that was created from the arguments.
+
+### hook / hk
+
+    (hook)
+
+Returns a function which reverses its argument list. So `((hook) x y z)` returns the list `(z y x)`, except that the arguments are evaluated in the standard order.
+
+    (hook f)
+
+Returns a function which reverses the argument list and applies `f` to it. So `((hook f) x y z)` returns the value of `(f z y x)`, except that argument evaluation is done in the traditional order. The expression `(hook)` with zero arguments is equivalent to `(hook list)`, assuming `list` has not been redefined.
+
+    (hook f g)
+
+Returns a function which applies `g` to each argument, then applies `f` to the whole thing. So `((hook f g) x y z)` returns the value of `(f (g x) (g y) (g z)` with the caveat that `g` is evaluated only once.
+
+    (hook f g ...)
+
+Returns a function which zips the `g` arguments with the argument list provided and then applies `f` to the result. So `((hook f g h k) x y z t)` returns `(f (g x) (h y) (z k))`. The longer of the function list and the argument list is truncated, but all arguments are still evaluated exactly once.
+
+### join / jn
+
+    (join)
+
+Returns a function which duplicates each of its arguments into a list. So `((join) x y z)` results in the list `(x x y y z z)`, except that each argument is evaluated only once.
+
+    (join f)
+
+Returns a function which duplicates each of its arguments and applies the resulting list to the provided function. So `((join f) x y z)` results in the value of `(f x x y y z z)`, except that each argument is only evaluated once.
+
+    (join f x ... y)
+
+Duplicates the arguments and applies the function `f` to all of them. So `(join f x y z)` results in the value of `(f x x y y z z)` except that each argument is evaluated only once.
 
 ## Comparisons
 
@@ -399,28 +571,6 @@ Outputs the value of the variable `%`.
 Outputs each expression to stdout on a separate line. This function always returns `()`.
 
 ## Miscellaneous
-
-### sort / st
-
-### divides / //
-
-### foldl / fl
-
-### foldr / fr
-
-### join / jn
-
-### mod / md
-
-### even / ev
-
-### odd / od
-
-### strings / s
-
-### prime / pm
-
-### up
 
 ### mo
 
