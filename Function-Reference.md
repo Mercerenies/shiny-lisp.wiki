@@ -98,6 +98,8 @@ The value `" "` by default. This variable can be altered and will be used as a l
 
 ### \#,,
 
+    #,,
+
 The value `" . "` by default. This variable can be altered and will be used as a list delimiter when `puts` needs to output a dotted list.
 
 ## Arithmetic
