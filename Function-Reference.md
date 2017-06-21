@@ -42,6 +42,26 @@ Programmers from other languages should think of `cond` as an if-else-if stateme
 
 For each line of input to STDIN, the variable `%` will be bound to the line, then `forms` will be executed in order, then `%` will be printed to the screen. If `%` did not exist before this block was entered, it will be unbound when the block is exited. The `-` block is designed to behave similarly to Perl's `while (<>) {}` block. The final value of the final iteration is returned.
 
+### define / ,-
+
+    (define)
+
+Binds the variable `%` to the local function scope. If `%` was already bound in an outer scope, its value is inherited. The value of `%` is returned.
+
+    (define x ... y)
+
+Binds each variable in the local function scope, inheriting values where possible. No arguments are evaluated. The value of the variable referenced by the final argument is returned. Non-symbol arguments are ignored. Mnemonic: `,` is lowercase `<`, so `define`'s abbreviation looks like `<-`.
+
+### undefine / -,
+
+    (undefine)
+
+Unbinds `%` if it exists. If it does not, this operator is a no-op. Returns `()`. Unbinding `%` can be handy inside of a `-` form, if it makes sense not to print one or more of the lines, for `-` will not print if the variable `%` does not exist.
+
+    (undefine x ... y)
+
+Unbinds each variable. Arguments are not evaluated. Any argument which references a variable that does not exist or which is not an atom is ignored. Returns `()`. Mnemonic: `-,` does the opposite of the bind operator `,-` and is that operator backwards.
+
 ## Global Values
 
 **Important**: These are values, not functions. Thus, it is not necessary to wrap them in parentheses.
