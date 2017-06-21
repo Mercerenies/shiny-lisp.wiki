@@ -934,6 +934,20 @@ Prints the `n`th letter of the Greek alphabet followed by a newline, where "Alph
 
 Performs `print-greek` for each argument separately, in order.
 
+### argv / av
+
+    (argv)
+
+Returns a list containing the command line arguments passed to the script. In the REPL, this function always returns `()`.
+
+    (argv n)
+
+Returns the nth command line argument, wrapping around if necessary. Negative indices count from the back of the argument list.
+
+    (argv n ... m)
+
+Returns the corresponding elements from the command line argument list in a list.
+
 ## Miscellaneous
 
 *(None)*
