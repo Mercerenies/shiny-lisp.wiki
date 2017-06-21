@@ -90,6 +90,16 @@ The value `10`.
 
 The value `()`. In numerical context, `()` coerces to `0`, so this can also be a useful way to get the numerical value `0`.
 
+### \#,
+
+    #,
+
+The value `" "` by default. This variable can be altered and will be used as a list delimiter when `puts` needs to output a list.
+
+### \#,,
+
+The value `" . "` by default. This variable can be altered and will be used as a list delimiter when `puts` needs to output a dotted list.
+
 ## Arithmetic
 
 ### p
