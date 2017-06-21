@@ -740,6 +740,12 @@ The value of the last expression is returned. If `progn` is called with no argum
 
 Aborts the program immediately. This is mainly intended to be used as a convenient method of exiting the REPL. If run from within a script, this will abort the program and bypass the normal printing of the `%` variable that would occur.
 
+### reset
+
+    (reset)
+
+Resets the interpreted environment, making the system act as though it was just started. The code then continues from the current execution point. In general, this function should only be called from the REPL to reset the current environment. It can be invoked from a script, but care should be taken to make sure no important variables are accidentally reset. If `reset` is called from within a function or any nontrivial scope, it will throw an error.
+
 ### eval / el
 
     (eval x)
