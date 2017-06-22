@@ -438,6 +438,40 @@ Removes all instances of the string `x` from the string `s`.
 
 Replaces all occurrences of the string `x` with the string `y` in `s`. Alternatively, `y` can be a 0-ary function which will be called for each occurrence of `x` to get the replacement text.
 
+### match-count / mc
+
+    (match-count r)
+
+Counts the number of (non-overlapping) times the regular expression `r` matches in the string `%`. If the regular expression does not match or is not formatted correctly, `0` is returned.
+
+    (match-count r s ...)
+
+Counts the number of (non-overlapping) times the regular expression `r` matches in any of the strings provided, returning the total sum of times.
+
+### match / mr
+
+    (match r)
+
+Returns whether `r` matches the string in `%`. If `r` successfully matches, then the regular expression variables are bound to the appropriate match values from the first match.
+
+    (match r s ...)
+
+Returns whether `r` matches any of the strings. If `r` successfully matches, then the regular expression variables are bound to the appropriate match values from the first match.
+
+### replace / =r
+
+    (replace r)
+
+Removes all instances of the regular expression `r` in `%`, returning a new string. The regular expression variables are bound in the caller's scope to the last match.
+
+    (replace r s)
+
+Replaces all instances of `r` in `%` with `s`. The value `s` should either be a string or a function returning a string. If it is a function, it will be called with zero arguments but with the regular expression variables bound. In either case, any backslash sequences of the form `\&` in the resulting string are replaced with the matched text, and any backslash sequences of the form `\n` are replaced with the nth capture group (1-indexed).
+
+    (replace t r s)
+
+Replaces all instances of `r` in `t` with `s`. The value `s` should either be a string or a function returning a string. If it is a function, it will be called with zero arguments but with the regular expression variables bound. In either case, any backslash sequences of the form `\&` in the resulting string are replaced with the matched text, and any backslash sequences of the form `\n` are replaced with the nth capture group (1-indexed).
+
 ### uc
 
     (uc)
