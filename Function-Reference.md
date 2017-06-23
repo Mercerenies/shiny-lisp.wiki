@@ -4,6 +4,8 @@ All of the possible methods of calling a function are listed here. If a method i
 
 For all functions *except* those under the "Special Operators" section, it is assumed that the standard applicative evaluation order of arguments is applied. That is, after the function itself is evaluated, each argument is evaluated in order, first to last, before being passed in to the function.
 
+Note also that many functions have "default" return values if they are called with no arguments. A function with a string or integer default return value will also return that value if coerced to a number or a string, respectively. Any other function will return `0` or `""` if coerced.
+
 ## Special Operators
 
 **Important**: Special operators are NOT functions. They do not follow the normal evaluation rules. If a special operator is ever treated as a value, the consequences are undefined.
