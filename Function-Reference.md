@@ -300,6 +300,18 @@ Coerces `x` to a number and sums the digits of `x`.
 
 Coerces each argument to a number, sums all of the digits, and returns the total sum.
 
+### prime-factors / pf
+
+    (prime-factors n)
+
+Coerces `n` to a number and returns a list of the unique prime factors of `n`. If `n` is negative, the prime factors of its absolute value will be given. If `n` is `0`, `1`, or `-1`, `()` will be returned.
+
+### prime-factorize / pz
+
+    (prime-factorize n)
+
+Coerces `n` to a number and returns a list of the prime factors of `n`. If `n` is negative, the prime factors of its absolute value will be given. If `n` is `0`, `1`, or `-1`, `()` will be returned. The resulting list is such that, assuming `n` is a positive integer greater than `1`, the product of elements in the list will produce the original element `n`.
+
 ## Boolean Operators
 
 ### bitand / b&
