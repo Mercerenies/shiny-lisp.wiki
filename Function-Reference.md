@@ -810,6 +810,18 @@ Evaluates the arguments in order, returning the final result.
 
 ### apply / ap
 
+    (apply)
+
+Returns `2,147,483,647`, the largest value that can fit into a 32-bit unsigned integer.
+
+    (apply f)
+
+Applies the function `f` to itself. That is, `(apply f)` is equivalent to `(f f)` except that `f` is only evaluated once.
+
+    (apply f x y ... z xs)
+
+Every argument from the second to the penultimate argument is collected into a list and prepended onto the final argument, which must be a proper list. Then `f` is called with the argument list that was created from the arguments.
+
 ### id / d
 
     (id)
@@ -833,18 +845,6 @@ Returns the identity function.
     (compose f ...)
 
 Composes the functions and returns the resulting composition. The final argument is given the exact argument list provided to the composed function. Each other function is given a single argument: the result of the prior function call. So `((compose f g h) x y)` returns the value of `(f (g (h x y)))`.
-
-    (apply)
-
-Returns `2,147,483,647`, the largest value that can fit into a 32-bit unsigned integer.
-
-    (apply f)
-
-Applies the function `f` to itself. That is, `(apply f)` is equivalent to `(f f)` except that `f` is only evaluated once.
-
-    (apply f x y ... z xs)
-
-Every argument from the second to the penultimate argument is collected into a list and prepended onto the final argument, which must be a proper list. Then `f` is called with the argument list that was created from the arguments.
 
 ### hook / hk
 
@@ -891,6 +891,26 @@ Forces `f` to wait for two argument lists, concatenating them together. Thus, `(
     (two-curry f x ... y)
 
 Awaits another argument list before calling `f`. Thus, `((two-curry f x y) z t)` evaluates to `(f x y z t)`.
+
+### forward / ;;
+
+    (forward)
+
+Captures the current argument list `!!` and returns a function which, given a list of functions, invokes each in order with the current argument list as arguments. So `((forward) f g h)` is roughly equivalent to `(progn (f args ...) (g args ...) (h args ...))`, where `args` is a special variable containing the argument list at the time `(forward)` was invoked.
+
+    (forward f ...)
+
+Returns a function that, given a list of arguments, invokes each function in order with the given argument list. The argument list to the returned function is treated like that of `apply`, so the last argument is interpreted as a list. That is, `((forward f g h) x y z)` is roughly equivalent to `(progn (apply f x y z) (apply g x y z) (apply h x y z))`.
+
+### pull-out / p%
+
+    (pull-out f)
+
+Uncurries the first argument of `f`, returning a new function that takes a single argument list. So `((pull-out f) x y z)` simplifies roughly to `((f x) y z)`. As a special case, `((pull-out f))` simplifies to `(f f)`, except that `f` is evaluated only once.
+
+    (pull-out f g ... h)
+
+Uncurries the first argument and applies the functions in sequence to it. So `((pull-out f g h) x y z)` is roughly equivalent to `((f (g (h x))) y z)`. Likewise, `((pull-out f g h))` translates down to `(f (g h))`.
 
 ## Comparisons
 
