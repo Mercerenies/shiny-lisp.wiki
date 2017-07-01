@@ -1036,4 +1036,6 @@ Returns the corresponding elements from the command line argument list in a list
 
 ## Miscellaneous
 
-*(None)*
+### stack-push / vv
+
+### stack-pop / v%
