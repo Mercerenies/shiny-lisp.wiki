@@ -10,7 +10,7 @@ In ShinyLisp, most characters can be used in variable names. Any ASCII character
 * `.` - The dot is used for literal cons cell construction and may in the future be used as a decimal point.
 * `\` - A backslash is used as a negative sign for numeric literals, since the minus sign is used as a word separator in function names.
 
-By default, variables in ShinyLisp are local to the function in which they are defined. The `=` operator will assign variables, defining a new variable in the current scope as necessary. Inner functions have access to their outer function's closure, and variable bindings are resolved lexically. The variable `%` and any variable beginning with the `#` character are declared implicitly global. Unless they are explicitly defined with `define`, they will always be declared globally, no matter where they are first assigned.
+By default, variables in ShinyLisp are local to the function in which they are defined. The `=` operator will assign variables, defining a new variable in the current scope as necessary. Variable bindings are always resolved dynamically. The variable `%` and any variable beginning with the `#` character are declared implicitly global. Unless they are explicitly defined with `define`, they will always be declared globally, no matter where they are first assigned.
 
 The variable `#,` is used when `puts` (or similar) needs to output a list and is treated as the list delimiter. It's default value is ` `, a single space. Less frequently, one might need to modify `#,,`, which is the dot delimiter. It's default value is ` . `, a dot surrounded by spaces, and is used when a dotted list is encountered in `puts`.
 
