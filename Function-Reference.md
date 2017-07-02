@@ -1039,3 +1039,9 @@ Returns the corresponding elements from the command line argument list in a list
 ### stack-push / vv
 
 ### stack-pop / v%
+
+### stack-peek / v&
+
+### stack-into / v-
+
+### stack-arrange / v!
