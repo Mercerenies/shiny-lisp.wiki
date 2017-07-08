@@ -1045,3 +1045,5 @@ Returns the corresponding elements from the command line argument list in a list
 ### stack-into / v-
 
 ### stack-arrange / v!
+
+### next-prime / px
