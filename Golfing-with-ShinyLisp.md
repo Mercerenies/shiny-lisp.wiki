@@ -31,7 +31,7 @@ This is already looking better, but there are still quite a few parentheses. The
     (alphaBetaGamma) ==> (alpha beta gamma)
     "2. A capital letter at the beginning of an identifier opens a new list"
     (AlphaBetaGamma) ==> ((alpha beta gamma))
-    "3. A tilde forces the end of one or more lists"
+    "3. A tilde forces the end of one or more chains"
     (AlphaBeta~Gamma) ==> ((alpha beta) (gamma))
     "4. A colon in front of a character treats the next character as capital"
     (:alphaBetaGamma) ==> ((alpha beta gamma))
