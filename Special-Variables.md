@@ -1,6 +1,6 @@
 # Special Variables
 
-In ShinyLisp, most characters can be used in variable names. Any ASCII character that is not considered "special" or "uppercase" to the language can be used in variable names. Unicode support is coming soon. The following are special characters and cannot be used in variable names.
+In ShinyLisp, most characters can be used in variable names. Any ASCII character that is not considered "special" or "uppercase" to the language can be used in variable names. If you need to use a traditionally uppercase character in a variable or symbol name, you may do so by preceding it with a backslash. The following are special characters and cannot be used in variable names.
 
 * `0123456789` - The digits are always parsed as numbers and cannot be used anywhere in variable names. This is to allow chains to include numeric literals.
 * `()[]{}` - Parentheses and other brackets are used for special syntactic list-like constructs.
@@ -8,7 +8,7 @@ In ShinyLisp, most characters can be used in variable names. Any ASCII character
 * `'"` - Single quotes are used to quote symbols, and double quotes are used to quote strings.
 * ` \t\n\r` - Whitespace characters can never be in variable names, as they are always parsed as whitespace.
 * `.` - The dot is used for literal cons cell construction and may in the future be used as a decimal point.
-* `\` - A backslash is used as a negative sign for numeric literals, since the minus sign is used as a word separator in function names.
+* `\` - A backslash is used as a negative sign for numeric literals, since the minus sign is used as a word separator in function names. Backslashes can also precede uppercase characters to treat them as lowercase.
 
 By default, variables in ShinyLisp are local to the function in which they are defined. The `=` operator will assign variables, defining a new variable in the current scope as necessary. Variable bindings are always resolved dynamically. The variable `%` and any variable beginning with the `#` character are declared implicitly global. Unless they are explicitly defined with `define`, they will always be declared globally, no matter where they are first assigned.
 

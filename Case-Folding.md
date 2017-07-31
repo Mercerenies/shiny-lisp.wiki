@@ -7,8 +7,11 @@ ShinyLisp bases its substitution rules on the capitalization, or case, of charac
 2. The characters on the number line alternate between lower and upper forms (so `!` is lowercase of `@`, `#` is lowercase of `$`, etc.).
 3. Unless the SHIFT variant of a key is a special character, the capital form is often simply the same key with SHIFT pressed (so `,` is lowercase of `<`, `-` is lowercase of `_`, etc.).
 4. `|` is the capital of `` ` ``, and `>` is the capital of `;`
+5. Any character outside the ASCII character set follows the Unicode capitalization rules
 
 ### Table
+
+This is a table for all of the ASCII characters which have capital equivalents. Remember that for characters outside of the ASCII character set, the usual Unicode rules apply for capitalization.
 
 | Lower | Upper |
 |:-----:|:-----:|
