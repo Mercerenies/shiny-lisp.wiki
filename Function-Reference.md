@@ -312,6 +312,24 @@ Coerces `n` to a number and returns a list of the unique prime factors of `n`. I
 
 Coerces `n` to a number and returns a list of the prime factors of `n`. If `n` is negative, the prime factors of its absolute value will be given. If `n` is `0`, `1`, or `-1`, `()` will be returned. The resulting list is such that, assuming `n` is a positive integer greater than `1`, the product of elements in the list will produce the original element `n`.
 
+### next-prime / px
+
+    (next-prime)
+
+Returns the smallest prime number that it strictly greater than `%`.
+
+    (next-prime x)
+
+Returns the smallest prime number that it strictly greater than `x`.
+
+    (next-prime x n)
+
+Returns the nth prime after `x`. If `n` is `1` then this is equivalent to `(next-prime x)`. If `n` is `0` then, for consistency, `n` is treated as being `1`. Note that, like with the `prime` function, this function uses the ring-theoretic definition of prime numbers, so numbers like `-2`, `-3`, and `-5` are prime as well as the "usual" prime numbers.
+
+    (next-prime x n ... m)
+
+Returns the nth prime relative to `x` for each index provided.
+
 ## Boolean Operators
 
 ### bitand / b&
@@ -776,6 +794,82 @@ Given a sequence `seq`, returns the longest prefix of `seq` for which the predic
 
 Returns the longest prefix for which all of the predicates return true.
 
+## Stack Manipulation
+
+### stack-push / vv
+
+    (stack-push)
+
+Pushes the value of `%` onto the stack `#v`.
+
+    (stack-push x)
+
+Pushes the value of `x` onto the stack `#v`.
+
+    (stack-push x ... y)
+
+Pushes each argument onto the stack `#v`, with the first argument ending up on the top of the stack. Mnemonic: `v` looks like a down arrow, and we're pushing down onto the stack.
+
+### stack-pop / v%
+
+    (stack-pop)
+
+Pops a value off the stack `#v` and returns it. If the stack is empty then `()` is returned.
+
+    (stack-pop n)
+
+Pops the nth value off the stack `#v`, where `0` is the top element of the stack. `n` will wrap around if it is out of bounds. If the stack is empty then `()` is returned.
+
+    (stack-pop n ... m)
+
+Pops each value off the stack `#v` sequentially, returning a list of the popped values. Note that this is done sequentially, so later indices in the argument list will be relative to the stack *after* popping the earlier indices off the stack. Mnemonic: `%` is lowercase of the caret `^`, which looks like an up arrow, and we're popping up off the stack
+
+### stack-peek / v&
+
+    (stack-peek)
+
+Returns the top element of `#v` without modifying it. Returns `()` if the stack is empty.
+
+    (stack-peek n)
+
+Returns the nth element of `#v` without modifying it. The index wraps around, if needed. Returns `()` if the stack is empty.
+
+    (stack-peek n ... m)
+
+Returns a list of results, looking up each index in the stack `#v` and wrapping as needed. Mnemonic: `&` is adjacent to `^` (for popping from the stack) on the keyboard.
+
+### stack-into / v-
+
+    (stack-into f)
+
+Pops one value off the stack `#v` and calls `f`, passing that value as an argument. This behaves identically to `(f (stack-pop))`.
+
+    (stack-into n f)
+
+Pops `n` values off the stack `#v` and calls `f` with them as arguments. The argument list will always contain exactly `n` elements and will be padded with `()` as needed. The top values of the stack will appear at the front of the argument list.
+
+    (stack-into n f x ...)
+
+Pops `n` values off the stack `#v` and calls `f` with them as arguments. The latter arguments `x ...` will precede the stack elements in the `f` argument list. So if the stack contains `(a b c)`, then the call `(stack-into 2 f x y)` will result in the call `(f x y a b)` and the stack will become `(c)`.
+
+### stack-arrange / v!
+
+    (stack-arrange)
+
+Swaps the top two elements of the stack `#v`, returning the old top element of the stack.
+
+    (stack-arrange n)
+
+Buries the top element of the `#v` stack `n` elements down. This function does *not* wrap, so if `n` is greater than the length of the stack, the top element will be pushed down to the bottom of the stack. Returns the old top of the stack. Note that `(stack-arrange 1)` is a no-op, and `(stack-arrange 2)` is equivalent to `(stack-arrange)`.
+
+    (stack-arrange n m)
+
+Swaps the nth and mth elements of the stack `#v`, returning a list containing the nth and mth elements, in that order. This function's indices *do* wrap.
+
+    (stack-arrange n m ... k)
+
+Rotates the stack elements at the specified indices. As an example, if the stack is `(a b c d e f g)` then the call `(stack-arrange 2 4 6)` will return `(c e g)` and will leave the stack with `(a b g d c f e)`.
+
 ## Control Flow
 
 ### progn / pgn
@@ -1036,14 +1130,4 @@ Returns the corresponding elements from the command line argument list in a list
 
 ## Miscellaneous
 
-### stack-push / vv
-
-### stack-pop / v%
-
-### stack-peek / v&
-
-### stack-into / v-
-
-### stack-arrange / v!
-
-### next-prime / px
+*(None)*
