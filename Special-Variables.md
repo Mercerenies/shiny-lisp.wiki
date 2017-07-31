@@ -28,17 +28,28 @@ beginning with the `#` character are declared implicitly
 global. Unless they are explicitly defined with `define`, they will
 always be declared globally, no matter where they are first assigned.
 
+## The Printer Variables (#, and #,,)
+
 The variable `#,` is used when `puts` (or similar) needs to output a
-list and is treated as the list delimiter. It's default value is ` `,
-a single space. Less frequently, one might need to modify `#,,`, which
-is the dot delimiter. It's default value is ` . `, a dot surrounded by
-spaces, and is used when a dotted list is encountered in `puts`.
+list and is treated as the list delimiter. The default value for this
+variable is `" "`, a single space. Less frequently, one might need to
+modify `#,,`, which is the dot delimiter. It's default value is `"
+. "`, a dot surrounded by spaces, and is used when a dotted list is
+encountered in `puts`.
+
+As an example, suppose `#,` has the value `" A "` and `#,,` has the
+value `" B "`. Then the expression `(puts '(a b c . d))` will print
+out `a A b A c B d`.
+
+## Implicit Output (%)
 
 In a script file (but *not* in the REPL), if the script terminates
 normally, the value of the `%` variable is implicitly printed at the
 end of execution, if a variable with that name exists. This is to make
 it more convenient to write scripts which do some work and then prints
 the result, as the final print statement can be omitted in this case.
+
+## Arguments (!!, x, y, z, ..., r!, rx, ry, rz, ...)
 
 The variable with the name `!!` always refers to the argument list of
 the immediately enclosing function. For convenience, each argument is
@@ -57,3 +68,14 @@ Similarly, when a regex match or substitution is performed, the
 variable `r!` is bound to the list of subgroup captures, and `rx`,
 `ry`, `rz`, `rxx`, ... are bound to the individual captures. Likewise,
 `rr` is bound to the full match text.
+
+## Global Data Structures (#v)
+
+The variable `#v` stores the global stack. Functions such as
+`stack-push` and `stack-pop` implicitly operate on this variable. The
+variable is global by default but can be locally rebound with
+`#v`. Stack manipulation functions *will* respect this local binding,
+although there is rarely a reason to make one. Additionally, `#v` is
+simply a list of the elements on the stack, with higher stack elements
+at the front of the list, and so the variable can be modified directly
+if needed.
