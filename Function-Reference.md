@@ -6,6 +6,19 @@ For all functions *except* those under the "Special Operators" section, it is as
 
 Note also that many functions have "default" return values if they are called with no arguments. A function with a string or integer default return value will also return that value if coerced to a number or a string, respectively. Any other function will return `0` or `""` if coerced.
 
+* [Special Operators](#special-operators)
+* [Global Values](#global-values)
+* [Arithmetic](#arithmetic)
+* [Boolean Operators](#boolean-operators)
+* [String Operations](#string-operations)
+* [Lists and Sequences](#lists-and-sequences)
+* [Stack Manipulation](#stack-manipulation)
+* [Control Flow](#control-flow)
+* [Higher Order Functions](#higher-order-functions)
+* [Comparisons](#comparisons)
+* [Input / Output](#input--output)
+* [Miscellaneous](#miscellaneous)
+
 ## Special Operators
 
 **Important**: Special operators are NOT functions. They do not follow the normal evaluation rules. If a special operator is ever treated as a value, the consequences are undefined.
