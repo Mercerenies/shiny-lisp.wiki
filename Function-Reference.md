@@ -1107,6 +1107,12 @@ Reads one line of input from STDIN and returns it.
 
 Coerces `n` to a number and reads `n` lines of input from STDIN, returning a list.
 
+### gets-all / ga
+
+    (gets-all)
+
+Reads the remainder of STDIN and returns it as one large string.
+
 ### print
 
     (print)
@@ -1126,6 +1132,12 @@ Prints the `n`th letter of the Greek alphabet followed by a newline, where "Alph
     (print-greek n ... m)
 
 Performs `print-greek` for each argument separately, in order.
+
+### eof
+
+    (eof)
+
+Returns whether or not STDIN has been exhausted. *Note:* This function may not behave correctly when run within the REPL, as it does not fully understand its interactive nature.
 
 ### argv / av
 
