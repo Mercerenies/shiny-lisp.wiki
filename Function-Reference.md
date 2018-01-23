@@ -57,6 +57,12 @@ Programmers from other languages should think of `cond` as an if-else-if stateme
 
 For each line of input to STDIN, the variable `%` will be bound to the line, then `forms` will be executed in order, then `%` will be printed to the screen. If `%` did not exist before this block was entered, it will be unbound when the block is exited. The `-` block is designed to behave similarly to Perl's `while (<>) {}` block. The final value of the final iteration is returned.
 
+### loop / -*
+
+    (loop arg forms ...)
+
+Interprets `arg` as a sequence, which takes one argument. For each element in the (infinite) sequence, evaluates `forms` with `%` bound to the element. This loop does not exit and must be terminated with `quit`.
+
 ### define / ,-
 
     (define)
@@ -891,7 +897,7 @@ Rotates the stack elements at the specified indices. As an example, if the stack
 
 The value of the last expression is returned. If `progn` is called with no arguments, it returns `()`. This function is useful for concisely sequencing multiple expressions together. Note that curly braces act as syntax sugar for `progn`, so `{foo bar baz}` is equivalent to `(progn foo bar baz)`.
 
-### quit
+### quit / qx
 
     (quit)
 
@@ -1154,5 +1160,13 @@ Returns the nth command line argument, wrapping around if necessary. Negative in
 Returns the corresponding elements from the command line argument list in a list.
 
 ## Miscellaneous
+
+### count / ct
+
+    (count)
+
+    (count n)
+
+    (count n dn)
 
 *(None)*
