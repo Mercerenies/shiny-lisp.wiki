@@ -55,13 +55,13 @@ Programmers from other languages should think of `cond` as an if-else-if stateme
 
     (- forms ...)
 
-For each line of input to STDIN, the variable `%` will be bound to the line, then `forms` will be executed in order, then `%` will be printed to the screen. If `%` did not exist before this block was entered, it will be unbound when the block is exited. The `-` block is designed to behave similarly to Perl's `while (<>) {}` block. The final value of the final iteration is returned.
+For each line of input to STDIN, the variable `%` will be bound to the line, then `forms` will be executed in order, then `%` will be printed to the screen. If `%` did not exist before this block was entered, it will be unbound when the block is exited. The `-` block is designed to behave similarly to Perl's `while (<>) {}` block. The final value of the final iteration is returned. This loop respects the loop contiue value `&&l` and will return the final value iterated if exited abnormally.
 
 ### loop / -*
 
     (loop arg forms ...)
 
-Interprets `arg` as a sequence, which takes one argument. For each element in the (infinite) sequence, evaluates `forms` with `%` bound to the element. This loop does not exit and must be terminated with `quit`.
+Interprets `arg` as a sequence, which takes one argument. For each element in the (infinite) sequence, evaluates `forms` with `%` bound to the element. This loop respects the loop continue value `&&l` and will return nil if exited.
 
 ### define / ,-
 
@@ -813,6 +813,26 @@ Given a sequence `seq`, returns the longest prefix of `seq` for which the predic
 
 Returns the longest prefix for which all of the predicates return true.
 
+### count / ct
+
+    (count)
+
+Returns an infinite sequence starting at `1` and counting upward by `1`.
+
+    (count n)
+
+Returns an infinite sequence starting at `n` and counting upward by `1`.
+
+    (count n dn)
+
+Returns an infinite sequence starting at `n` and counting upward by `dn`.
+
+### map-sequence / ms
+
+    (map-sequence f ss ...)
+
+Given a function `f` and a some sequences `ss`, returns a new function. The new function takes any number of lists `xs` and zips `ss` and `xs` together to produce a finite list of argument lists. Each argument list is, in turn, passed to `f`. The resulting accumulated list made from the return values of `f` is returned.
+
 ## Stack Manipulation
 
 ### stack-push / vv
@@ -918,6 +938,12 @@ Evaluates the given ShinyLisp expression, often the output of the `read` functio
     (eval x ... y)
 
 Evaluates the arguments in order, returning the final result.
+
+### loop-out / l%
+
+    (break-loop)
+
+Sets the loop continue value `&&l` to the negation of its current value. If the loop continue value does not exist, defines and sets the loop continue value to false.
 
 ## Higher Order Functions
 
@@ -1161,18 +1187,4 @@ Returns the corresponding elements from the command line argument list in a list
 
 ## Miscellaneous
 
-### count / ct
-
-    (count)
-
-    (count n)
-
-    (count n dn)
-
-### map-sequence / ms
-
-    (map-sequence f ss ...)
-
-### loop-out / l%
-
-    (break-loop)
+*(None)*

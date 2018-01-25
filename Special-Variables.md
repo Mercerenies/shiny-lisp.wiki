@@ -49,6 +49,12 @@ end of execution, if a variable with that name exists. This is to make
 it more convenient to write scripts which do some work and then prints
 the result, as the final print statement can be omitted in this case.
 
+## The Loop Continue Value (&&l)
+
+The special loop continue value is used when a loop is about to jump
+back to its beginning. If `&&l` exists and is a falsy value, the loop
+will instead exit and return an appropriate value.
+
 ## Arguments (!!, x, y, z, ..., r!, rx, ry, rz, ...)
 
 The variable with the name `!!` always refers to the argument list of
