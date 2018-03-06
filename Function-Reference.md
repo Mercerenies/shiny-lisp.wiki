@@ -57,7 +57,7 @@ Programmers from other languages should think of `cond` as an if-else-if stateme
 
 For each line of input to STDIN, the variable `%` will be bound to the line, then `forms` will be executed in order, then `%` will be printed to the screen. If `%` did not exist before this block was entered, it will be unbound when the block is exited. The `-` block is designed to behave similarly to Perl's `while (<>) {}` block. The final value of the final iteration is returned. This loop respects the loop contiue value `&&l` and will return the final value iterated if exited abnormally.
 
-### loop / -*
+### loop / -&
 
     (loop arg forms ...)
 
@@ -941,7 +941,7 @@ Evaluates the arguments in order, returning the final result.
 
 ### loop-out / l%
 
-    (break-loop)
+    (loop-out)
 
 Sets the loop continue value `&&l` to the negation of its current value. If the loop continue value does not exist, defines and sets the loop continue value to false.
 
