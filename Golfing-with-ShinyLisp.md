@@ -36,7 +36,7 @@ This is already looking better, but there are still quite a few parentheses. The
     "4. A colon in front of a character treats the next character as capital"
     (:alphaBetaGamma) ==> ((alpha beta gamma))
     "5. A backslash followed by a capital letter treats the next character as lowercase"
-    (alphaBeta\Gamma) ==> (alpha betagamma)
+    (alphaBeta\Gamma) ==> (alpha betaGamma)
 
 That fourth rule may not seem useful, but it can be stacked with the second rule.
 
