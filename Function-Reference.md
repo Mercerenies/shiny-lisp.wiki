@@ -599,7 +599,7 @@ If `xs` is a cons cell, its car is returned. Otherwise, `xs` itself is returned.
 
     (take n xs)
 
-Returns the first `n` elements of the list `xs`. The value `n` is coerced to a number. If `xs` is not a list then `xs` is returned. If `xs` is not long enough to support the operation, the entire list is once again returned.
+Returns the first `n` elements of the list `xs`. The value `n` is coerced to a number. If `n` is zero, then `()` is returned. If `xs` is not a list then `xs` is returned. If `xs` is not long enough to support the operation, the entire list is once again returned.
 
     (take n m ... xs)
 
@@ -943,7 +943,7 @@ Evaluates the arguments in order, returning the final result.
 
     (loop-out)
 
-Sets the loop continue value `&&l` to the negation of its current value. If the loop continue value does not exist, defines and sets the loop continue value to false.
+Sets the loop continue value `&&l` to the logical negation of its current value. If the loop continue value does not exist, defines and sets the loop continue value to false.
 
 ## Higher Order Functions
 
@@ -997,11 +997,11 @@ Returns a function which reverses the argument list and applies `f` to it. So `(
 
     (hook f g)
 
-Returns a function which applies `g` to each argument, then applies `f` to the whole thing. So `((hook f g) x y z)` returns the value of `(f (g x) (g y) (g z)` with the caveat that `g` is evaluated only once.
+Returns a function which applies `g` to each argument, then applies `f` to the whole thing. So `((hook f g) x y z)` returns the value of `(f (g x) (g y) (g z))` with the caveat that `g` is evaluated only once.
 
     (hook f g ...)
 
-Returns a function which zips the `g` arguments with the argument list provided and then applies `f` to the result. So `((hook f g h k) x y z t)` returns `(f (g x) (h y) (z k))`. The longer of the function list and the argument list is truncated, but all arguments are still evaluated exactly once.
+Returns a function which zips the `g` arguments with the argument list provided and then applies `f` to the result. So `((hook f g h k) x y z t)` returns `(f (g x) (h y) (k z))`. The longer of the function list and the argument list is truncated, but all arguments are still evaluated exactly once.
 
 ### join / jn
 
