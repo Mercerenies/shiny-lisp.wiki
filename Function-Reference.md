@@ -335,15 +335,15 @@ Coerces `n` to a number and returns a list of the prime factors of `n`. If `n` i
 
     (next-prime)
 
-Returns the smallest prime number that it strictly greater than `%`.
+Returns the smallest prime number that is strictly greater than `%`.
 
     (next-prime x)
 
-Returns the smallest prime number that it strictly greater than `x`.
+Returns the smallest prime number that is strictly greater than `x`.
 
     (next-prime x n)
 
-Returns the nth prime after `x`. If `n` is `1` then this is equivalent to `(next-prime x)`. If `n` is `0` then, for consistency, `n` is treated as being `1`. Note that, like with the `prime` function, this function uses the ring-theoretic definition of prime numbers, so numbers like `-2`, `-3`, and `-5` are prime as well as the "usual" prime numbers.
+Returns the nth prime after `x`. If `n` is `1` then this is equivalent to `(next-prime x)`. If `n` is `0` then `(next-prime x 0)` is the next prime greater than or equal to `x`. If `n` is negative, then the expression evaluates to the nth prime *before* `x`. Note that, like with the `prime` function, this function uses the ring-theoretic definition of prime numbers, so numbers like `-2`, `-3`, and `-5` are prime as well as the "usual" prime numbers.
 
     (next-prime x n ... m)
 
